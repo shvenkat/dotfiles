@@ -1,6 +1,6 @@
 # A Summary Of Python Tools
 
-## What I need
+## What I usually need
 
 When I develop Python libraries or programs, I want to:
 
@@ -10,7 +10,7 @@ When I develop Python libraries or programs, I want to:
   * Build and publish for different Python versions (and different OSes).
   * Run arbitrary commands using different virtual environments.
 
-Recommendation: tox
+Recommendation: uv (with boilerplate to handle multiple environments) or tox
 
 When I install/use Python libraries or programs, I need to:
 
@@ -29,6 +29,12 @@ also a smaller codebase.
 
 > Pydantic has a ton of validation logic magically baked in, whereas attrs gives
 > you the tools to set it up yourself. Hence, less surprises.
+
+When I develop command-line interfaces, I want to parse arguments and dispatch.
+
+Recommendation: typer or click. Typer simplifies code by combining type
+annotation and CLI declaration, but pushes rich output and has some magic
+behavior.
 
 ## Installing multiple versions of Python
 
@@ -771,3 +777,42 @@ Choose SQLite if all the following are true:
 > it takes…), I will stay with SQLite for the project.
 
 > - https://www.lukas-barth.net/blog/sqlite-duckdb-benchmark/:
+
+
+## Command line interface
+
+### Design choices
+
+It may be tempting to have a function serve as both API and CLI. Often, there is
+a high-level function that implements business logic: it validates its
+arguments, handles non-trivial default behavior necessary for convenience, and
+calls lower-level functions to perform the core computation. For simplicity and
+brevity, it would be nice if this high-level function can be invoked in two
+ways: as a CLI callback with program arguments, and as a regular function from a
+notebook or script.
+
+However, API and CLI are conflicting roles. CLI or application code makes
+choices for I/O and logging, whereas API or library code should not. A CLI
+callback is responsible for configuring logging and I/O streams, while a regular
+function should not modify these aspects. So, while it may be technically
+possible for a function serve as both API and CLI, let the CLI callback be a
+separate thin wrapper that calls the API.
+
+### typer
+
+Typer is a wrapper around click that can simplify code by combining type
+annotation and CLI declaration. However, it integrates rich and uses it by
+default. It also has some unintuitive, magic behavior that is not documented.
+
+In typer, program arguments and options start as strings that are first parsed,
+then validated.
+
+If an option is provided on the command line, typer first parses the string
+value to the annotated type, using either a built-in default parser for that
+type, or a custom parser for the option. If an option is not provided, the
+default value *is also parsed*. This means that parser functions must be
+idempotent, and not change a value that already has the annotated type. A
+default value of `None` is not parsed.
+
+After parsing, the value is passed through a parameter callback, if any, for
+validation.

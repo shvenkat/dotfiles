@@ -46,7 +46,7 @@ def main(delay: bool) -> None:
         sys.stderr.write("totp: [WARNING] no secret provided.\n")
     if delay:
         now = time.time()
-        while (expires_in := math.ceil(now / 30) * 30 - now) < 10:
+        while (expires_in := math.ceil(now / 30) * 30 - now) < 5:
             sys.stderr.write(f"\rtotp: Waiting {expires_in:.0f} seconds...")
             time.sleep(expires_in - int(expires_in))
             now = time.time()

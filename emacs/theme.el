@@ -27,7 +27,7 @@
         ((t (:foreground "brightcyan" :background "brightwhite" :weight normal))))
     '(line-number-current-line
         ((t (:foreground "white"))))
-    ;; font-lock.
+    ;; font-lock: syntax highlighting.
     '(font-lock-builtin-face
         ((t (:foreground "brightgreen" :slant normal))))
     '(font-lock-comment-face
@@ -55,6 +55,13 @@
         ((t (:foreground "brightcyan" :background "white" :box nil))))
     '(mode-line-inactive
         ((t (:foreground "brightcyan" :background "white" :box nil))))
+    ;; Tab bar.
+    '(tab-bar
+        ((t (:foreground "brightcyan" :background "white" :box nil))))
+    '(tab-bar-tab-inactive
+        ((t (:foreground "brightcyan" :background "white" :box nil))))
+    '(tab-bar-tab
+        ((t (:foreground "brightyellow" :background "white" :box nil))))
     ;; Occur/Replace.
     '(match
         ((t (:foreground "blue" :background unspecified))))
