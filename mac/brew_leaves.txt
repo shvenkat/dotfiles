@@ -49,6 +49,7 @@ rsync
 samtools
 shellcheck
 sloccount
+theseal/ssh-askpass/ssh-askpass
 tidy-html5
 tmux
 tokei

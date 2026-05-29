@@ -8,6 +8,7 @@ font-fira-code
 font-ibm-plex-mono
 font-inconsolata-go-nerd-font
 font-juliamono
+font-maple-mono
 font-monaspace
 font-open-sans
 font-source-code-pro
