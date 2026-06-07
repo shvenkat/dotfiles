@@ -55,11 +55,11 @@
     ;; (add-hook 'python-mode-hook #'blacken-mode))
 
 
-;; Show an outline of module-level functions and classes, and methods of classes.
+;; Show an outline of module-level constants, functions, classes and methods.
 (evil-leader/set-key-for-mode 'python-mode "o"
     (lambda ()
         (interactive)
-        (occur "^class \\|^def \\|^    def [A-Za-z0-9_]+(")
+        (occur "^_?[A-Z][^ :=]*\\(: [^ :=]*\\)? = \\|^def \\|^class \\|^    def [A-Za-z0-9_]+(")
         (pop-to-buffer "*Occur*")))
 
 ;; Show relative line numbers in the left margin.
@@ -69,4 +69,5 @@
 ;; Instead, we use a lighter text color for line numbers in the theme.
 ;; (setopt display-line-numbers 'relative)
 ;; (setopt display-line-numbers-major-tick 10)
-(add-hook 'python-mode-hook #'(lambda () (setopt display-line-numbers 'relative)))
+;; Line numbers take up a wide margin that cannot be configured. Disable for now.
+;; (add-hook 'python-mode-hook #'(lambda () (setopt display-line-numbers 'relative)))
