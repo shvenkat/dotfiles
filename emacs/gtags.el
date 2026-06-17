@@ -30,3 +30,6 @@
 ;;      (add-hook 'ggtags-mode-hook #'evil-normalize-keymaps)
 ;;      ;; Enable ggtags for all Python files.
 ;;      (add-hook 'python-mode-hook 'ggtags-mode)))
+
+;; For global/gtags to work, you will need (universal)-ctags. Specify the path
+;; to the ctags program in ~/.globalrc.

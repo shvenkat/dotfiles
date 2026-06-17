@@ -48,9 +48,9 @@ ignore = Name .virtual_documents
 ignore = Name node_modules
 
 ## Programming tools.
-ignore = Name GPATH
-ignore = Name GRTAGS
-ignore = Name GTAGS
+ignore = Regex GPATH$
+ignore = Regex GRTAGS$
+ignore = Regex GTAGS$
 ignore = Name gtags.files
 
 ## MacOS

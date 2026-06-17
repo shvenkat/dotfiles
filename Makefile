@@ -192,6 +192,7 @@ DOTFILES := \
         vim-config \
         emacs-config \
         editorconfig-config \
+        gtags-config \
         git-config \
         git-graph-config \
         tmux-config \
@@ -265,7 +266,7 @@ $(HOME)/.bash_profile: $(addprefix shell/shared/,path env term) \
         shell/bash/bash_profile
 $(HOME)/.bashrc: \
         shell/bash/bashrc \
-        $(addprefix shell/shared/,autoenv misc less ls ssh alias) \
+        $(addprefix shell/shared/,autoenv misc less ls ssh gtags alias) \
         shell/shared/local
 $(HOME)/.bash_logout: shell/bash/bash_logout
 
@@ -323,6 +324,9 @@ $(HOME)/.unison/default.prf: util/unison_default.prf
 
 editorconfig-config: $(HOME)/.editorconfig
 $(HOME)/.editorconfig: util/editorconfig
+
+gtags-config: $(HOME)/.globalrc
+$(HOME)/.globalrc: util/gtags.conf
 
 python-config: $(addprefix $(HOME)/,.mypy.ini .flake8 .pylintrc .isort.cfg)
 $(HOME)/.mypy.ini: python/mypy.ini
@@ -405,6 +409,7 @@ $(addprefix $(HOME)/, \
         .unison/default.prf \
         .vimrc \
         .editorconfig \
+        .globalrc \
         .mypy.ini .flake8 .pylintrc .isort.cfg \
 		.jupyter/jupyter_notebook_config.py \
 		.jupyter/jupyter_server_config.py \

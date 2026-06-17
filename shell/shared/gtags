@@ -1,0 +1,14 @@
+
+
+# ----------  GNU global/gtags  ----------------------------------------------
+
+# Args: $@  Directories to search for .py files to be indexed.
+gtags-py () {
+    if ! command -v gtags >/dev/null; then
+        echo "First install GNU global/gtags:" \
+             "sudo apt install global universal-ctags python3-pygments OR brew install global" 1>&2
+        exit 1
+    fi
+    find "$@" -name '*.py' -print | sort > gtags.files
+    GTAGSLABEL="${GTAGSLABEL:-pygments}" gtags
+}
