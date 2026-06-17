@@ -1,3 +1,4 @@
+basictex
 firefox
 font-0xproto-nerd-font
 font-comic-mono

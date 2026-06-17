@@ -255,7 +255,7 @@ $(HOME)/.config/lxterminal/lxterminal.conf: linux/lxterminal.conf
 zsh-config: $(addprefix $(HOME)/,.zprofile .zshrc .zplug .autoenv.zsh)
 $(HOME)/.zprofile: $(addprefix shell/shared/,path env term)
 $(HOME)/.zshrc: \
-        $(addprefix shell/shared/,misc less ls source-highlight ssh alias) \
+        $(addprefix shell/shared/,misc less ls ssh alias) \
         shell/zsh/zshrc \
         shell/shared/local
 $(HOME)/.autoenv.zsh: shell/zsh/autoenv.zsh
@@ -265,7 +265,7 @@ $(HOME)/.bash_profile: $(addprefix shell/shared/,path env term) \
         shell/bash/bash_profile
 $(HOME)/.bashrc: \
         shell/bash/bashrc \
-        $(addprefix shell/shared/,autoenv misc less ls source-highlight ssh alias) \
+        $(addprefix shell/shared/,autoenv misc less ls ssh alias) \
         shell/shared/local
 $(HOME)/.bash_logout: shell/bash/bash_logout
 
@@ -308,15 +308,15 @@ $(HOME)/.config/glow/glow_style.json: util/glow_style.json
 htop-config: $(HOME)/.config/htop/htoprc
 $(HOME)/.config/htop/htoprc: util/htoprc
 
-less-config: $(HOME)/bin/lesspipe source-highlight-config
-$(HOME)/bin/lesspipe: bin/lesspipe
+# less-config: $(HOME)/bin/lesspipe source-highlight-config
+# $(HOME)/bin/lesspipe: bin/lesspipe
 
-.PHONY: source-highlight-config
-source-highlight-config: \
-        $(HOME)/.config/source-highlight/esc.style \
-        $(HOME)/.local/share/source-highlight
-$(HOME)/.config/source-highlight/esc.style: util/source-highlight.style
-$(HOME)/.local/share/source-highlight: source-highlight
+# .PHONY: source-highlight-config
+# source-highlight-config: \
+#         $(HOME)/.config/source-highlight/esc.style \
+#         $(HOME)/.local/share/source-highlight
+# $(HOME)/.config/source-highlight/esc.style: util/source-highlight.style
+# $(HOME)/.local/share/source-highlight: source-highlight
 
 unison-config: $(HOME)/.unison/default.prf
 $(HOME)/.unison/default.prf: util/unison_default.prf
