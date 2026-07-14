@@ -57,6 +57,10 @@ while [[ $# -gt 0 ]]; do
             shift 2
             break
             ;;
+        *)
+            echo "$USAGE" 1>&2
+            exit 2
+            ;;
     esac
 done
 if [[ $# -lt 1 ]]; then

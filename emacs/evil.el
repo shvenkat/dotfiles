@@ -43,7 +43,7 @@
     :hook (org-mode . evil-org-mode)
     :config
     (evil-org-set-key-theme '(navigation insert textobjects additional calendar
-                                 shift todo heading)))
+                                 shift todo)))
     ;; (require 'evil-org-agenda)
     ;; (evil-org-agenda-set-keys))
 
