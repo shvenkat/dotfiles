@@ -47,7 +47,7 @@ alias newf='ll -t | head'
 alias ends='(head -n5; echo ...; tail -n5)'
 alias nonascii="LC_ALL=C grep --color=always '[^[:print:]]'"
 gtags-py () {
-    find "${1:-.}" -name '*.py' -print | sort > gtags.files
+    find "${@:-.}" -name '*.py' -print | sort > gtags.files
     gtags --gtagslabel=pygments
 }
 
