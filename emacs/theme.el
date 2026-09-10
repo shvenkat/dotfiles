@@ -117,6 +117,9 @@
          ((t (:foreground "black" :background "white"))))
     '(ediff-even-diff-B
          ((t (:foreground "black" :background "white"))))
+    ;; smerge: Conflict hunk markers.
+    '(smerge-markers
+         ((t (:foreground "brightwhite" :background "brightblue"))))
     )
 
 ;; Highlight matching delimiter.
