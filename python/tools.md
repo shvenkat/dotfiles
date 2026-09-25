@@ -809,10 +809,10 @@ then validated.
 
 If an option is provided on the command line, typer first parses the string
 value to the annotated type, using either a built-in default parser for that
-type, or a custom parser for the option. If an option is not provided, the
-default value *is also parsed*. This means that parser functions must be
-idempotent, and not change a value that already has the annotated type. A
-default value of `None` is not parsed.
+type, or a parser specified using Option(parser=...). If an option is not
+provided on the command line, the default value *is also parsed*. This means
+that parser functions must be idempotent, and not change a value that already
+has the annotated type. A default value of `None` is not parsed.
 
 After parsing, the value is passed through a parameter callback, if any, for
 validation.

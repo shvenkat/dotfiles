@@ -12,6 +12,7 @@ font-juliamono
 font-maple-mono
 font-monaspace
 font-open-sans
+font-recursive-code
 font-source-code-pro
 kiwix
 zoom

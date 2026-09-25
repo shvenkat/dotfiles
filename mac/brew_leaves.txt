@@ -1,10 +1,10 @@
+abricate
 autoconf
 awscli
 bash-completion@2
 bcftools
 bedtools
 black
-blast
 bowtie2
 capnp
 clamav
@@ -14,6 +14,7 @@ coreutils
 curl
 diffutils
 docker
+docker-buildx
 docutils
 eigen
 emacs
@@ -30,6 +31,7 @@ htop
 hwatch
 igv
 imagemagick
+iqtree3
 jq
 just
 libpq
@@ -49,8 +51,10 @@ python-tk@3.13
 python-tk@3.9
 rsync
 samtools
+seqtk
 shellcheck
 sloccount
+spades
 theseal/ssh-askpass/ssh-askpass
 tidy-html5
 tmux
