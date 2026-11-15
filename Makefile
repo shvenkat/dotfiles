@@ -447,7 +447,7 @@ $(addprefix $(HOME)/, \
         .config/htop/htoprc \
         .bash_profile .bashrc .bash_logout \
         .tmux.conf):
-	if [ -e "$@" ]; then mv "$@" "$@~"; fi
+	if [ -e "$@" ]; then mv "$@" "$@~" || chmod u+w "$@"; fi
 	mkdir -p "$$(dirname "$@")"
 	cat $^ > "$@"
 	chmod -w "$@"
