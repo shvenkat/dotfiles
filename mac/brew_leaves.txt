@@ -11,6 +11,7 @@ clamav
 colima
 colordiff
 coreutils
+csvlens
 curl
 diffutils
 docker
@@ -38,6 +39,7 @@ libpq
 llvm
 mafft
 minimap2
+omlahore/tap/removemacai
 pandoc
 pass-git-helper
 pigz
