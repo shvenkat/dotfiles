@@ -4,7 +4,10 @@
 
 ;; Use evil for vim-like keybindings.
 (use-package evil
-    :demand
+    :ensure t
+    ;; :init
+    ;; (setq evil-want-integration t)  ;; Default t.
+    ;; (setq evil-want-keybinding nil)  ;; Default t.
     :config
     (evil-mode 1))
 

@@ -58,13 +58,43 @@ alias sqlite,='sqlite3 -readonly -header -csv'
 alias gg="git-graph --model custom --style round --color always --format '%h %as  %an %d %s' 2>/dev/null | less -iRS '+/\[.*[0-9].*\]'"
 
 # Diff.
+
+# $1: file.
+# Stdout: File contents, decompressed if needed.
+decompress () {
+    local file="$1"
+    if [ "${file%.gz}" != "$file" ]; then
+        gunzip -c "$file"
+    else
+        cat "$file"
+    fi
+}
+
+# $1, $2: file A, file B.
+# Remaining arguments: diff arguments.
+# Stdout: diff output.
+diff-json () {
+    if [ $# -lt 2 ]; then
+        echo "Usage: diff-json fileA fileB [diff args]" >&2
+        exit 2
+    fi
+    local a="$1"
+    local b="$2"
+    shift 2
+    local jq_prog="'walk(if type == \"array\" then sort else . end)'"
+    diff "$@" \
+         <(jq -S "$jq_prog" <(decompress "$a")) \
+         <(jq -S "$jq_prog" <(decompress "$b"))
+}
+
 diff-sort () { diff <(sort "$1") <(sort "$2"); }
-diff-json () { diff <(jq -S 'walk(if type == "array" then sort else . end)' "$1") <(jq -S 'walk(if type == "array" then sort else . end)' "$2"); }
 diff-yaml () { diff <(yaml2json "$1" | jq -S .) <(yaml2json "$2" | jq -S .); }
 alias diff-view='colordiff | diff-highlight | less -iRS'
 
 # Stats.
+# shellcheck disable=SC2142
 alias sum="awk 'BEGIN { s = 0 } { s += \$1 } END { print s }'"
+# shellcheck disable=SC2142
 alias mean="awk 'BEGIN { n = 0; s = 0 } { n += 1; s += \$1 } END { print s/n }'"
 
 # File operations.

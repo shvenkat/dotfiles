@@ -16,7 +16,12 @@
 (use-package org
     :ensure t
     :init
-    (setq org-adapt-indentation t
+    (setq
+        ;; Always confirm before executing code blocks and code links.
+        org-confirm-babel-evaluate t
+        org-link-shell-confirm-function 'yes-or-no-p
+        org-link-elisp-confirm-function 'yes-or-no-p
+        org-adapt-indentation t
         org-hide-leading-stars t
         org-odd-levels-only t
         org-enforce-todo-dependencies t
@@ -27,7 +32,14 @@
         org-todo-keyword-faces '(("TODO" . "blue") ("DOING" . "brightred") ("DONE" . "green") ("CANCELED" . "brightcyan"))
         org-provide-todo-statistics '(("TODO" "DOING") ("DONE"))
         org-hierarchical-todo-statistics nil
-        org-checkbox-hierarchical-statistics nil))
+        org-checkbox-hierarchical-statistics nil)
+    ;; Disable support for executing code blocks. To execute code blocks, first
+    ;; verify the provenance and content of the buffer, then execute:
+    ;;   (org-babel-do-load-languages 'org-babel-load-languages '((LANG . t)))
+    ;;  This friction is intentional ... and load-bearing.
+    (org-babel-do-load-languages
+        'org-babel-load-languages
+        '((emacs-lisp . nil))))
 
 ;; Org mode key bindings.
 (evil-define-key 'normal org-mode-map (kbd "TAB") 'org-cycle)
