@@ -2,5 +2,15 @@
 
 # ----------  LESS  ----------------------------------------------------------
 
-export LESS='-iSR -j .1'
+# Default less options:
+# -i       case-insensitive search
+# -S       chop long lines
+# -R       interpret and display ANSI color codes in the input
+# -j .1    when jumping to a line, place the line 10% from the top of the terminal
+# --use-color    use color in the following UI elements (default is reverse)
+# --color=Sr     show Search matches in red text
+# --color=Eks    show Error/info messages (last line) in black reverse text
+# --color=Pks    show Prompt text (last line) in black reverse text
+# --color=CWk    show Control characters (e.g. ^M) in white text on black background
+export LESS='-iSR -j .1 --use-color --color=Sr --color=Eks --color=Pks --color=CWk'
 [[ -x "$HOME/bin/lesspipe" ]] && eval "$($HOME/bin/lesspipe --init sh)"

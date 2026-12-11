@@ -87,7 +87,22 @@ diff-json () {
          <(jq -S "$jq_prog" <(decompress "$b"))
 }
 
-diff-sort () { diff <(sort "$1") <(sort "$2"); }
+# $1, $2: file A, file B.
+# Remaining arguments: diff arguments.
+# Stdout: diff output.
+diff-sort () {
+    if [ $# -lt 2 ]; then
+        echo "Usage: diff-sort fileA fileB [diff args]" >&2
+        exit 2
+    fi
+    local a="$1"
+    local b="$2"
+    shift 2
+    diff "$@" \
+         <(sort <(decompress "$a")) \
+         <(sort <(decompress "$b"))
+}
+
 diff-yaml () { diff <(yaml2json "$1" | jq -S .) <(yaml2json "$2" | jq -S .); }
 alias diff-view='colordiff | diff-highlight | less -iRS'
 
