@@ -50,6 +50,19 @@
         ((t (:foreground "brightgreen" :slant normal))))
     '(font-lock-warning-face
         ((t (:foreground "red" :slant normal))))
+    ;; Search.
+    '(isearch
+         ((t (:foreground "brightred"))))
+    '(isearch-fail
+         ((t (:foreground "brightred"))))
+    '(isearch-group-1
+         ((t nil)))
+    '(lazy-highlight
+         ((t (:inherit isearch))))
+    '(evil-ex-substitute-matches
+         ((t (:foreground "magenta"))))
+    '(evil-ex-substitute-replacement
+         ((t (:foreground "cyan"))))
     ;; Mode line.
     '(mode-line
         ((t (:foreground "brightcyan" :background "white" :box nil))))

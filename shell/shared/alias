@@ -138,6 +138,13 @@ rdiff () {
     fi
 }
 
+# Serve static files over HTTP on localhost. Logs to "$2.log"
+# $1: Directory path.
+# $2: Local port, must not be in use.
+serve() {
+    python3 -m http.server --directory "$1" --bind 127.0.0.1 "$2" &>>/tmp/"${2}.log"
+}
+
 # Graphics.
 alias x11a='xinit -- :0 vt7 -quiet -nolisten tcp -config xorg.conf.intel &'
 alias x11z='xinit -- :1 vt9 -quiet -nolisten tcp -config xorg.conf.fbdev &'

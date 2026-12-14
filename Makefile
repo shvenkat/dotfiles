@@ -281,9 +281,10 @@ git-graph-config: $(HOME)/Library/Application\ Support/git-graph/models/custom.t
 $(HOME)/Library/Application\ Support/git-graph/models/custom.toml: \
         util/git-graph_models_custom.toml
 
-tmux-config: $(HOME)/.tmux.conf $(HOME)/bin/tmux-session
+tmux-config: $(HOME)/.tmux.conf $(HOME)/bin/tmux-session $(HOME)/.terminfo/74/tmux-16color
 $(HOME)/.tmux.conf: tmux/tmux.conf tmux/colorscheme_solarized_light.conf
 $(HOME)/bin/tmux-session: bin/tmux-session
+$(HOME)/.terminfo/74/tmux-16color: tmux/tmux-16color.terminfo
 
 ssh-config: $(HOME)/bin/ssh-agent-connect
 $(HOME)/bin/ssh-agent-connect: bin/ssh-agent-connect
@@ -472,6 +473,9 @@ $(HOME)/bin/diff-highlight: | curl
 	    https://raw.githubusercontent.com/git/git/master/contrib/diff-highlight/diff-highlight.perl \
 	    >> "$@"
 	chmod -w+x "$@"
+
+$(HOME)/.terminfo/74/tmux-16color:
+	tic "$<"
 
 .PHONY: dotfiles-clean
 
