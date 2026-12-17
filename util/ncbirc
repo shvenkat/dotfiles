@@ -1,0 +1,3 @@
+[BLAST]
+# Do not send usage information to NCBI.
+BLAST_USAGE_REPORT=false

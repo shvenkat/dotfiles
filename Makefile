@@ -204,6 +204,7 @@ DOTFILES := \
         htop-config \
         unison-config \
         x-config \
+        ncbi-config \
         firejail-config \
         firefox-config \
         font-config
@@ -378,6 +379,9 @@ x-config: $(addprefix $(HOME)/,.xinitrc .xmodmaprc)
 $(HOME)/.xinitrc: x/xinitrc
 $(HOME)/.xmodmaprc: x/xmodmaprc
 
+ncbi-config: $(HOME)/.ncbirc
+$(HOME)/.ncbirc: util/ncbirc
+
 firejail-config: $(HOME)/.config/firejail
 $(HOME)/.config/firejail: firejail
 
@@ -431,6 +435,7 @@ $(addprefix $(HOME)/, \
 		$(addprefix .jupyter/lab/user-settings/@jupyter-notebook/, \
 			application-extension) \
         .xinitrc .xmodmaprc \
+        .ncbirc \
         .config/firejail \
         .config/fontconfig/fonts.conf \
         bin/ff \

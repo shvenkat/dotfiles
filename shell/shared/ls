@@ -20,6 +20,9 @@ colorize_gnu_ls () {
             TERM screen-16color-bce-s   # For screen/tmux.
             TERM screen-256color-bce-s  # For screen/tmux.
             TERM screen-w               # For screen/tmux.
+            TERM tmux-color             # For screen/tmux.
+            TERM tmux-16color           # For screen/tmux.
+            TERM tmux-256color          # For screen/tmux.
             TERM linux                  # Linux console (without X or other display server).
             TERM cygwin                 # Windows.
             TERM putty                  # Windows.
